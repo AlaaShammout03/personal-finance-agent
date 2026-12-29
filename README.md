@@ -23,20 +23,22 @@ Agent frameworks hide the parts that matter most here. Writing the loop, memory 
   - `get_latest_price`: the most recent 24K price in AED per gram
   - `get_price_on(date)`: the price on a specific day
   - `compare_prices(date1, date2)`: the change between two dates, in AED and %
-- **Code calculates, the model only explains.** All maths happens in Python. The model never computes prices, because a model can sound confident and still be wrong.
+- **Code calculates, the model explains.** Price lookups and comparisons happen in Python, and the model is instructed to use those tools instead of working numbers out itself, because a model can sound confident and still be wrong.
 - **Recovers from its own mistakes.** If the model sends bad tool inputs, the error goes back to it as the tool result instead of crashing the program, and it retries.
 - **Can't loop forever.** The agent loop stops after a set number of steps.
 
 ## Example
 
 ```
-you> what is the gold price
-   [tool] get_latest_price({'': {}})
-   [tool] get_latest_price({})
-ai> The latest 24 K gold price in the UAE is AED 480.41 per gram (as of 2026-11-06).
+you> compare the price between 2026-11-06 and 2026-11-05
+   [tool] compare_prices({'date1': '2026-11-05', 'date2': '2026-11-06'})
+ai> - **2026-11-05:** 482.22 AED per gram
+- **2026-11-06:** 480.41 AED per gram
+
+The price fell by **1.81 AED per gram** (**-0.38 %**) from 5 Nov to 6 Nov.
 ```
 
-Here the model first sent an invalid input. It got the error back, corrected itself, and answered on the second try.
+Here the model chose the comparison tool and put the dates in order. Python calculated the change, and the model wrote the answer.
 
 ## How it works
 

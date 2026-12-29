@@ -46,7 +46,7 @@ TOOLS = [  # a list of tool descriptions
         "type": "function",  # always "function" for this kind of tool
         "function": {
             "name": "get_latest_price",  # must match exactly what your code expects
-            "description": "Get the most recent 24K gold price in the UAE in AED per gram, with its date.",  # the model reads this to decide WHEN to use it
+            "description": "Get the most recent 24K gold price in AED per gram, with its date. This is the world price converted to AED, not a UAE shop price.",  # the model reads this to decide WHEN to use it
             "parameters": {
                 "type": "object",
                 "properties": {},  # get_latest_price has no inputs
@@ -59,7 +59,7 @@ TOOLS = [  # a list of tool descriptions
         "type": "function",
         "function": {
             "name": "get_price_on",
-            "description": "Get the 24K gold price in the UAE in AED per gram on a specific past date. Weekdays only.",
+            "description": "Get the 24K gold price in AED per gram on a specific past date. This is the world price converted to AED, not a UAE shop price. Weekdays only.",
             "parameters": {
                 "type": "object",
                 "properties": {

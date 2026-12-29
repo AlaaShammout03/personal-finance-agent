@@ -28,11 +28,11 @@ def run_agent(messages):
 
         for tc in msg.tool_calls: # run each requested tool
             name = tc.function.name
-            args = json.loads(tc.function.arguments or "{}") # JSON text -> dict
-            print(f"   [tool] {name}({args})") # so you can see the agent working
             try:
+                args = json.loads(tc.function.arguments or "{}") # JSON text -> dict; inside try, so badly formed JSON is caught too
+                print(f"   [tool] {name}({args})") # so you can see the agent working
                 result = TOOL_FUNCTIONS[name](**args) # find the function and run it; ** turns the dict into named inputs
-            except Exception as e: # wrong inputs or an unknown tool
+            except Exception as e: # bad JSON, wrong inputs or an unknown tool
                 result = {"error": f"Tool failed: {e}. Check the inputs and try again."}  # tell the model instead of crashing
             messages.append({
                 "role": "tool", # this message is a tool result

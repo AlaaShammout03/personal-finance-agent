@@ -138,6 +138,7 @@ Sessions 6–14 are a proposed order. They can change as I learn.
 
 ## Later
 
+- Rebuild a small part of the agent with a framework (such as LangGraph), compare it with my own version, and share what I learned
 - Long-term memory of my goals, rules and preferences
 - Stocks and other assets
 - Maybe a free public version that others can set up for themselves
