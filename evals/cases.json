@@ -1,0 +1,6 @@
+[
+  { "question": "hi", "tool": null, "must_include": [] },
+  { "question": "what is the latest price", "tool": "get_latest_price", "must_include": ["480.41"] },
+  { "question": "what was the price on 2026-11-05?", "tool": "get_price_on", "must_include": ["482.22"] },
+  { "question": "compare the price between 2026-11-06 and 2026-11-05", "tool": "compare_prices", "must_include": ["1.81", "0.38"] }
+]

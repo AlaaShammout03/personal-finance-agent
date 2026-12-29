@@ -2,4 +2,4 @@
 .venv/
 .vscode/
 __pycache__/
-gold_prices.csv
+data/*.csv

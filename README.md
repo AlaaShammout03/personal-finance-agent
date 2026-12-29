@@ -2,7 +2,7 @@
 
 A personal AI agent for money decisions, built from scratch in Python with no agent frameworks. It starts with gold in the UAE and will grow into a broader personal finance agent.
 
-> **Status: work in progress.** Today it is a terminal agent that answers questions about UAE gold prices using historical data (2017–2026). Next: the live official UAE rate, then a daily Telegram brief. See the [Roadmap](#roadmap).
+> **Status: work in progress.** Today it is a terminal agent that answers questions about UAE gold prices using historical data (2017–2026). Next: the live global gold price in AED, then a daily Telegram brief. See the [Roadmap](#roadmap).
 
 ## Vision
 
@@ -61,35 +61,29 @@ send history + tool list to the model ──► model replies with text? ──�
 ## Run it
 
 ```bash
-git clone https://github.com/<your-username>/personal-finance-agent.git
+git clone https://github.com/AlaaShammout03/personal-finance-agent.git
 cd personal-finance-agent
 pip install -r requirements.txt
 ```
 
-Set your Groq API key (free at console.groq.com):
+Create a `.env` file in the project folder with your Groq API key (free at console.groq.com):
 
-```powershell
-# Windows PowerShell
-$env:GROQ_API_KEY="your-key"
+```
+GROQ_API_KEY=your-key
 ```
 
-```bash
-# macOS / Linux
-export GROQ_API_KEY="your-key"
-```
-
-Add a `gold_prices.csv` file to the project folder with at least the columns `date` (YYYY-MM-DD) and `price_24k_aed_per_gram`, then run:
+Add a `gold_prices.csv` file to the `data/` folder with at least the columns `date` (YYYY-MM-DD) and `price_24k_aed_per_gram`, then run:
 
 ```bash
-python agent.py
+python src/main.py
 ```
 
 ## Roadmap
 
 - [x] Chat with memory
 - [x] Tool calling with error recovery
-- [ ] Project structure: config, prompts and secrets kept separate from the code
-- [ ] Live official UAE 24K rate (Dubai Gold & Jewellery Group), checked against the world spot price
+- [x] Project structure: config, prompts and secrets kept separate from the code
+- [ ] Live global 24K gold price, converted to AED
 - [ ] Rule-based buy alerts: 5% / 10% below the 90-day high, plus a 4-month deadline (plain Python, no AI)
 - [ ] Daily 10 AM (UAE time) Telegram brief in short, simple English
 - [ ] Scheduled runs and a database for price history

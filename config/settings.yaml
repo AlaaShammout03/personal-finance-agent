@@ -1,0 +1,4 @@
+# Settings: values I can change (model, limits, karat) without touching the code.
+
+model: openai/gpt-oss-120b # which Groq model to use
+max_steps: 5 # safety limit: how many rounds the agent loop can run
