@@ -2,7 +2,7 @@
 
 A personal AI agent for money decisions, built from scratch in Python with no agent frameworks. It starts with gold in the UAE and will grow into a broader personal finance agent.
 
-> **Status: work in progress.** Today it is a terminal agent that answers questions about UAE gold prices using historical data (2017–2026). Next: the live global gold price in AED, then a daily Telegram brief. See the [Roadmap](#roadmap).
+> **Status: work in progress.** Today it is a terminal agent that answers questions about 24K gold prices in AED using historical data (2017–2026). These are world prices converted to AED, so UAE shop prices are higher. Next: the live global gold price in AED, then a daily Telegram brief. See the [Roadmap](#roadmap).
 
 ## Vision
 

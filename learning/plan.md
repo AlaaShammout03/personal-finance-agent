@@ -17,10 +17,10 @@ Learn how AI agents work by building one by hand, and finish with a gold agent t
 | 2 | Chatbot with memory | Message history | Done |
 | 3 | Tools | The agent loop | Done |
 | 4 | Project structure | Secrets, settings, prompts and code kept apart | Done |
-| 5 | Live gold price | Real data from the web | **Current** |
-| 6 | Database | Price history that survives between runs | Planned |
-| 7 | Validation and buy rules | Decisions made by code | Planned |
-| 8 | Backtest | Test the rules on past prices | Planned |
+| 5 | Backtest | Test the rules on past prices | **Current** |
+| 6 | Live gold price | Real data from the web | Next |
+| 7 | Database | Price history that survives between runs | Planned |
+| 8 | Validation and buy rules | Decisions made by code | Planned |
 | 9 | Telegram alerts | Messages on my phone | Planned |
 | 10 | Daily brief | Price and news in simple English | Planned |
 | 11 | Scheduling | Runs by itself at 10 AM | Planned |
@@ -63,7 +63,17 @@ Sessions 6–14 are a proposed order. They can change as I learn.
 - [x] Rename `CLAUDE.md` to `AGENTS.md`, and point a new `CLAUDE.md` to it
 - [x] Update the README and push
 
-### Session 5: Live gold price (current)
+### Session 5: Backtest (current)
+**Goal:** see whether my rules beat simple monthly buying, using 2017–2026 prices.
+**Compares:** monthly buying, buying every 4 months, my rules, and a 200-day average rule.
+**Will learn:** writing rules as plain functions, simulating purchases day by day, never using future prices, comparing results fairly.
+**Finished when:** I have results for several start years and have reviewed my 5% and 10% settings.
+- [ ] Write the buy rules as plain Python functions (Session 8 reuses them)
+- [ ] Check the results by hand on a few dates
+- [ ] Make one clear chart and add it to the README
+- [ ] Publish the result on LinkedIn (target: 4 January 2027)
+
+### Session 6: Live gold price
 **Goal:** replace the old CSV price with today's global gold price in AED per gram.
 **Will learn:** calling a web API, converting units, handling timeouts and failures.
 **Finished when:** "what's the gold price?" returns a current price with its date.
@@ -71,24 +81,19 @@ Sessions 6–14 are a proposed order. They can change as I learn.
 - [ ] Fill the gap after 6 November 2026, where the CSV ends
 - [ ] Tell the model today's date, so it understands "yesterday" and "last month"
 
-### Session 6: Database
+### Session 7: Database
 **Goal:** save every reading in Supabase, so history survives between runs.
 **Will learn:** tables, unique keys, avoiding duplicate rows.
 **Finished when:** the tools read from the database and a re-run adds no duplicates.
 
-### Session 7: Validation and buy rules
-**Goal:** reject bad data, then apply my rules in plain Python.
+### Session 8: Validation and buy rules
+**Goal:** reject bad data, then apply my rules from Session 5 to live prices.
 - **Buy line:** 5% below the 90-day high
 - **Big dip:** 10% below the 90-day high
 - **Deadline:** 4 months since my last purchase, or since I started saving
 
 **Will learn:** sanity checks, unit tests, keeping decisions away from the model.
 **Finished when:** every rule has a passing test and a broken price is flagged instead of used.
-
-### Session 8: Backtest
-**Goal:** see whether my rules beat simple monthly buying, using 2017–2026 prices.
-**Compares:** monthly buying, buying every 4 months, my rules, and a 200-day average rule.
-**Finished when:** I have results for several start years and have reviewed my 5% and 10% settings.
 
 ## Part 3: Useful every day
 
@@ -150,4 +155,4 @@ Sessions 6–14 are a proposed order. They can change as I learn.
 ## What I still need to provide
 
 - [ ] The shop premium on a 10 g 24K bar (for Session 9)
-- [ ] My savings start date (for the deadline rule in Session 7)
+- [ ] My savings start date (for the deadline rule in Session 8)
